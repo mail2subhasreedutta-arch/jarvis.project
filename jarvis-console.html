@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JARVIS — Study Assistant</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#070d16"><link rel="apple-touch-icon" href="/icon-192.png">
+<title>JARVIS — Assistant Console</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#070d16;--panel:#0d1724;--line:#203346;--cyan:#53e7f5;--muted:#869db2;--text:#e7f4ff}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 55% 20%,#102b3c 0,transparent 48%),linear-gradient(#19304244 1px,transparent 1px),linear-gradient(90deg,#19304244 1px,transparent 1px);background-size:auto,36px 36px,36px 36px}
@@ -24,7 +24,7 @@ canvas{width:100%;height:100%;position:absolute;inset:0}.corelabel{position:abso
 .quick{display:grid;gap:8px;padding:14px}.quick button{background:#122434;border:1px solid #263c4e;border-radius:9px;text-align:left;padding:10px 12px;color:#c9dfed;font-size:13px}.quick button:hover,.smallbtn:hover{border-color:var(--cyan)}
 .chat{margin-top:18px}.messages{height:clamp(180px,26vh,320px);overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}.msg{display:flex;gap:10px;align-items:flex-start}.avatar{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid #28576b;border-radius:8px;background:#123244;color:var(--cyan);font-size:12px;font-weight:700}.bubble{min-width:0;max-width:90%}.bubble small{color:var(--muted);font-size:10px;letter-spacing:1.2px}.bubble p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px;color:#d4e5f2}.user .avatar{background:#273043;color:#c6d8f4;border-color:#38465f}
 .compose{border-top:1px solid var(--line);display:flex;align-items:end;gap:10px;padding:14px 18px}.compose textarea{flex:1;resize:vertical;min-height:44px;max-height:130px;border:1px solid #294155;background:#09131e;color:var(--text);border-radius:9px;padding:10px 12px}.send{background:var(--cyan);color:#05232b;border:0;border-radius:9px;padding:11px 20px;font-weight:700}.send:disabled{opacity:.5;cursor:wait}
-.view[hidden],[hidden]{display:none!important}.field textarea{background:#09131e;border:1px solid #294155;border-radius:8px;color:var(--text);padding:10px;font:inherit;resize:vertical}.formpanel{padding:24px;max-width:720px}.field{display:grid;gap:7px;margin:18px 0;color:var(--muted)}.field input{background:#09131e;border:1px solid #294155;border-radius:8px;color:var(--text);padding:10px}.actions{display:flex;gap:10px;flex-wrap:wrap}.notice{font-size:13px;color:var(--muted);margin-top:12px}.memorylist{padding:18px 0;display:grid;gap:9px}.memoryitem{padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.empty{color:var(--muted)}
+.view[hidden]{display:none}.formpanel{padding:24px;max-width:720px}.field{display:grid;gap:7px;margin:18px 0;color:var(--muted)}.field input{background:#09131e;border:1px solid #294155;border-radius:8px;color:var(--text);padding:10px}.actions{display:flex;gap:10px;flex-wrap:wrap}.notice{font-size:13px;color:var(--muted);margin-top:12px}.memorylist{padding:18px 0;display:grid;gap:9px}.memoryitem{padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.empty{color:var(--muted)}
 @media(max-width:900px){.shell{grid-template-columns:70px minmax(0,1fr)}aside{padding:22px 10px}.brand{padding:0;justify-content:center}.brandtext,.navtext,.sidefoot,.navcaption{display:none}nav button{justify-content:center;padding:12px}.dashboard{grid-template-columns:minmax(0,1fr) 230px}}
 @media(max-width:680px){.shell{display:block}aside{padding:10px 14px;flex-direction:row;align-items:center;gap:18px;border-right:0;border-bottom:1px solid var(--line)}.brandtext{display:block}.brand strong{font-size:17px}.brand .tiny{display:none}.mark{width:30px;height:30px;font-size:16px}nav{display:flex;margin-left:auto;gap:3px}nav button{padding:8px}main{padding:18px 12px}.dashboard{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr;gap:10px}.panelhead,.statusbody{padding:12px}.quick{padding:9px}.core{height:260px}.pill{font-size:9px}header{margin-bottom:14px}}
 @media(max-width:440px){.stack{grid-template-columns:1fr}.brandtext{display:none}}
@@ -38,13 +38,13 @@ canvas{width:100%;height:100%;position:absolute;inset:0}.corelabel{position:abso
 <div><div class="tiny navcaption" style="padding:0 12px 10px">Workspace</div>
 <nav aria-label="Main navigation">
 <button class="active" data-view="console" aria-label="Console"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="navtext">Console</span></button>
-<button data-view="study" aria-label="Study desk"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg><span class="navtext">Study desk</span></button><button data-view="memory" aria-label="Memory"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span class="navtext">Memory</span></button>
+<button data-view="memory" aria-label="Memory"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span class="navtext">Memory</span></button>
 <button data-view="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#0d1724"/><circle cx="15" cy="12" r="2" fill="#0d1724"/><circle cx="10" cy="18" r="2" fill="#0d1724"/></svg><span class="navtext">Settings</span></button>
 </nav></div>
 <div class="sidefoot"><span class="dot"></span> Console ready<br><span style="display:block;margin-top:6px">JARVIS UI · v1.0</span></div>
 </aside>
 <main>
-<header><div><div class="eyebrow" id="date">Personal workspace</div><h1 id="title">Assistant console</h1></div><div class="actions"><button class="smallbtn" id="installApp" hidden>Install JARVIS</button><div class="pill"><span class="dot"></span><span id="mode">LOCAL DEMO</span></div></div></header>
+<header><div><div class="eyebrow" id="date">Personal workspace</div><h1 id="title">Assistant console</h1></div><div class="pill"><span class="dot"></span><span id="mode">LOCAL DEMO</span></div></header>
 <section class="view" id="console">
 <div class="dashboard">
 <div class="panel"><div class="panelhead"><span class="eyebrow">Neural core</span><span class="index">CORE / 01</span></div>
@@ -58,31 +58,14 @@ canvas{width:100%;height:100%;position:absolute;inset:0}.corelabel{position:abso
 <div class="panel"><div class="panelhead"><span class="eyebrow">Quick prompts</span><span class="index">03</span></div><div class="quick">
 <button>Introduce yourself</button><button>Help me plan my day</button><button>Brainstorm project ideas</button></div></div></div>
 </div>
-<div class="panel chat"><div class="panelhead"><h2>Conversation</h2><div class="actions"><button class="smallbtn" id="readReply">Read answer</button><button class="smallbtn" id="clear">Clear chat</button></div></div>
+<div class="panel chat"><div class="panelhead"><h2>Conversation</h2><button class="smallbtn" id="clear">Clear chat</button></div>
 <div class="messages" id="messages" role="log" aria-live="polite"></div>
 <form class="compose" id="form"><textarea id="input" rows="1" placeholder="Ask JARVIS anything…" aria-label="Message"></textarea><button class="send" id="send">Send ↑</button></form></div>
 </section>
-<section class="view" id="study" hidden>
-<div class="panel formpanel">
-<div class="eyebrow">Available offline</div><h2>Study desk</h2>
-<p class="sub">Keep notes and practice your own flashcards on this device.</p>
-<label class="field">Study notes<textarea id="notes" rows="7" placeholder="Write your notes here…"></textarea></label>
-<p class="notice" id="noteStatus" role="status">Notes save automatically in this browser.</p>
-<hr style="border:0;border-top:1px solid #203346;margin:22px 0">
-<h2>Flashcards</h2>
-<form id="cardForm">
-<label class="field">Question<input id="cardQuestion" required maxlength="500" placeholder="What is photosynthesis?"></label>
-<label class="field">Answer<input id="cardAnswer" required maxlength="2000" placeholder="Write the answer"></label>
-<button class="send">Add flashcard</button>
-</form>
-<div class="memorylist" id="cardList"></div>
-<div id="practice" hidden><div class="eyebrow">Practice</div><h2 id="practiceQ"></h2><p id="practiceA" hidden></p>
-<div class="actions" style="margin-top:12px"><button class="smallbtn" id="revealCard">Show answer</button><button class="smallbtn" id="nextCard">Next card</button></div></div>
-</div></section>
 <section class="view" id="memory" hidden><div class="panel formpanel"><h2>Conversation memory</h2><p class="sub">Messages saved in this browser on this device.</p><div id="memorylist" class="memorylist"></div><button class="smallbtn" id="clearMemory">Clear saved conversation</button></div></section>
 <section class="view" id="settings" hidden><div class="panel formpanel"><h2>Assistant settings</h2><p class="sub">Connect a server you control, or leave blank to use local demo replies.</p>
 <form id="settingsform"><label class="field">Assistant name<input id="name" maxlength="30" value="JARVIS" required></label>
-<label class="field">Chat endpoint URL<input id="endpoint" type="text" placeholder="http://localhost:3000/chat"></label>
+<label class="field">Chat endpoint URL<input id="endpoint" type="url" placeholder="http://localhost:3000/chat"></label>
 <p class="notice">The endpoint receives a POST with a messages array of role and content objects. Return JSON with a reply string. Keep API keys on your server.</p>
 <div class="actions" style="margin-top:18px"><button class="send">Save settings</button></div></form><p class="notice" id="saved" role="status"></p></div></section>
 </main></div>
@@ -90,7 +73,7 @@ canvas{width:100%;height:100%;position:absolute;inset:0}.corelabel{position:abso
 const $=id=>document.getElementById(id);
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let config=read('jarvis-config',{name:'JARVIS',endpoint:location.protocol==='http:' || location.protocol==='https:' ? '/chat' : ''}), history=read('jarvis-history',[]), busy=false,recognition=null;
+let config=read('jarvis-config',{name:'JARVIS',endpoint:''}), history=read('jarvis-history',[]), busy=false,recognition=null;
 if(!Array.isArray(history))history=[];
 $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
 function status(){ $('mode').textContent=config.endpoint?'API MODE':'LOCAL DEMO';$('connection').textContent=config.endpoint?'Configured':'Demo';$('coretitle').textContent=config.name+(busy?' processing':' ready');$('coredesc').textContent=busy?'Preparing a response':'Waiting for your input';$('corelabel').textContent=busy?'● ACTIVE / PROCESSING':'● IDLE / STANDBY';$('count').textContent=history.length;$('send').disabled=busy;}
@@ -102,7 +85,7 @@ document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>send(b.textC
 function clearChat(){if(busy)return;history=[];render();renderMemory()}
 $('clear').onclick=clearChat;$('clearMemory').onclick=clearChat;
 function renderMemory(){let box=$('memorylist');box.replaceChildren();if(!history.length){box.textContent='No saved messages.';box.classList.add('empty');return}box.classList.remove('empty');history.forEach(m=>{let el=document.createElement('div');el.className='memoryitem';el.textContent=(m.role==='user'?'You':config.name)+': '+m.content;box.append(el)})}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==b.dataset.view);$('title').textContent={console:'Assistant console',study:'Study desk',memory:'Memory',settings:'Settings'}[b.dataset.view];if(b.dataset.view==='memory')renderMemory()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==b.dataset.view);$('title').textContent={console:'Assistant console',memory:'Memory',settings:'Settings'}[b.dataset.view];if(b.dataset.view==='memory')renderMemory()});
 $('name').value=config.name;$('endpoint').value=config.endpoint;
 $('settingsform').onsubmit=e=>{e.preventDefault();config={name:$('name').value.trim()||'JARVIS',endpoint:$('endpoint').value.trim()};save('jarvis-config',config);$('saved').textContent='Settings saved.';render()};
 $('voice').onclick=()=>{const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){$('voiceStatus').textContent='Unavailable';$('coredesc').textContent='Voice input is unavailable in this browser';return}if(recognition){recognition.stop();return}recognition=new Speech();recognition.lang=navigator.language;recognition.onresult=e=>{$('input').value=e.results[0][0].transcript;$('input').focus()};recognition.onerror=()=>{$('coredesc').textContent='Microphone unavailable or permission denied'};recognition.onend=()=>{recognition=null;$('voice').textContent='Voice input';$('voiceStatus').textContent='Standby'};try{recognition.start();$('voice').textContent='Stop listening';$('voiceStatus').textContent='Listening'}catch{recognition=null;$('coredesc').textContent='Unable to start microphone'}}; 
@@ -119,60 +102,5 @@ for(let j=-7;j<=7;j++){let lat=j*Math.PI/17;ctx.beginPath();for(let k=0;k<=100;k
 for(let j=0;j<24;j++){let lon=j*Math.PI/12;ctx.beginPath();for(let k=0;k<=50;k++){let p=point(-Math.PI/2+k*Math.PI/50,lon);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.strokeStyle='#41cde768';ctx.stroke()}
 for(let j=0;j<75;j++){let p=point(Math.asin(2*((j*.6180339)%1)-1),j*2.39996);ctx.fillStyle=p[2]>0?'#adfaff':'#3bafc8';ctx.beginPath();ctx.arc(p[0],p[1],p[2]>0?1.7:1,0,Math.PI*2);ctx.fill()}
 ctx.restore()}if(!reduced)requestAnimationFrame(draw)}requestAnimationFrame(draw);render();
-const notes = $('notes');
-notes.value = read('jarvis-study-notes', '');
-notes.addEventListener('input', () => { save('jarvis-study-notes', notes.value); $('noteStatus').textContent = 'Saved on this device.'; });
-let cards = read('jarvis-study-cards', []);
-if (!Array.isArray(cards)) cards = [];
-let cardIndex = 0;
-function showCard() {
-  $('practice').hidden = !cards.length;
-  if (!cards.length) return;
-  cardIndex = (cardIndex + cards.length) % cards.length;
-  $('practiceQ').textContent = cards[cardIndex].question;
-  $('practiceA').textContent = cards[cardIndex].answer;
-  $('practiceA').hidden = true;
-}
-function renderCards() {
-  const list = $('cardList'); list.replaceChildren();
-  cards.forEach((card, index) => {
-    const row = document.createElement('div'); row.className = 'memoryitem';
-    const label = document.createElement('span'); label.textContent = card.question;
-    const remove = document.createElement('button'); remove.className = 'smallbtn'; remove.textContent = 'Remove';
-    remove.style.marginLeft = '10px';
-    remove.onclick = () => { cards.splice(index, 1); cardIndex = 0; save('jarvis-study-cards', cards); renderCards(); };
-    row.append(label, remove); list.append(row);
-  });
-  showCard();
-}
-$('cardForm').onsubmit = event => {
-  event.preventDefault();
-  const question = $('cardQuestion').value.trim(), answer = $('cardAnswer').value.trim();
-  if (!question || !answer) return;
-  cards.push({question, answer}); save('jarvis-study-cards', cards);
-  $('cardForm').reset(); renderCards();
-};
-$('revealCard').onclick = () => { $('practiceA').hidden = !$('practiceA').hidden; };
-$('nextCard').onclick = () => { cardIndex++; showCard(); };
-renderCards();
-$('readReply').onclick = () => {
-  if (!('speechSynthesis' in window)) return;
-  const reply = [...history].reverse().find(item => item.role === 'assistant');
-  if (!reply) return;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(new SpeechSynthesisUtterance(reply.content));
-};
-let installPrompt;
-window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault(); installPrompt = event; $('installApp').hidden = false;
-});
-$('installApp').onclick = async () => {
-  if (!installPrompt) return;
-  await installPrompt.prompt(); installPrompt = null; $('installApp').hidden = true;
-};
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-}
 </script>
 </body></html>
-
