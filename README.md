@@ -1,58 +1,32 @@
-# JARVIS Java Assistant
+# JARVIS Study Assistant
 
-A local Java 17 server that serves the JARVIS console and sends conversation messages to the xAI Grok API.
+A mobile-friendly assistant console with an online Grok connection and an offline study desk.
 
-## What you need
+## What works
 
-- Java Development Kit 17 or newer
-- Apache Maven
-- An xAI API key with access to a Grok model. API usage may incur charges. Check the provider's eligibility and billing terms before using it.
+- Online chat through the Java backend and the xAI Responses API
+- Voice input and read-aloud where the browser supports them
+- Notes and flashcards saved in browser storage
+- Installable web app on supported browsers when served over HTTPS
+- Offline notes and flashcards after the hosted app has loaded and its service worker has cached the app
 
-## Run on Windows
+Grok requires an internet connection and a configured xAI API key. Offline study tools use your own notes and cards. This project does not include an offline AI model or an always-listening wake word.
 
-Open PowerShell in this project folder. Check that Java and Maven are available.
+## Run the backend
 
-    java -version
-    mvn -version
-
-Set your API key in the current PowerShell session. This prompt hides the key while you type it.
-
-    $key = Read-Host "Enter your xAI API key" -AsSecureString
-    $env:XAI_API_KEY = [System.Net.NetworkCredential]::new("", $key).Password
-
-The default model is grok-4.6. If your account uses a different available model, set it before starting.
-
-    $env:XAI_MODEL = "your-model-id"
-
-Build and start the app.
+Build with Java 17 and Maven in a cloud development environment or on a host that supports Java.
 
     mvn clean package
     java -jar target/jarvis-brain-1.0.0.jar
 
-Open http://localhost:3000 in your browser. The console connects to /chat automatically on its first visit. If Settings shows demo mode, set the chat endpoint to /chat and save.
+Set XAI_API_KEY in the server environment before starting to enable Grok. XAI_MODEL can override the default model. Keep the key out of source files and GitHub. API usage may cost money.
 
-Press Ctrl+C in PowerShell to stop the server. Close the terminal to discard its environment variables.
+The starter listens on 127.0.0.1:3000. It is intended for local development or private port forwarding. A permanent personal deployment needs a hosting service and additional deployment setup. Do not publish the unmodified chat endpoint as a public service.
 
-## Put it on GitHub
+## Use on your phone or laptop
 
-Extract the project and open the folder containing pom.xml in your editor. Add these files to your repository using GitHub's upload files feature or your editor's Git integration. If your repository already contains code, keep that code and review the files before merging.
+Open the hosted HTTPS address in your browser. Use the browser's Install app or Add to Home screen option if available. Open Study desk to write notes and create flashcards. The first visit must be online for offline caching. Browser storage is specific to each device and can be cleared by the browser.
 
-Never commit your API key. The .gitignore excludes build output and common local files. No key is included in this project.
+## Codespaces
 
-## Project layout
-
-- src/main/java/jarvis/Main.java — local server and Grok connection
-- src/main/resources/jarvis-console.html — interface, voice input and browser conversation history
-- pom.xml — Maven build and dependencies
-
-## Customize
-
-Edit INSTRUCTIONS in Main.java to change the assistant's behavior. The browser sends the current conversation with each request. History is saved in browser storage, and you can clear it in Memory. Voice input depends on browser support and microphone permission.
-
-This starter answers questions using the configured model. Accuracy depends on the model and available context. It has no live web search or computer-control tools. Run it locally for personal use. Do not expose this starter as a public service.
-
-## Troubleshooting
-
-- If java or mvn is not recognized, install the corresponding JDK or Maven and reopen PowerShell.
-- If Grok returns an error, check your API key, model access and account usage in the xAI dashboard.
-- If port 3000 is already in use, stop the other local application using that port before starting JARVIS.
+See CODESPACES.md for a development run. Codespaces can stop after inactivity and may consume paid usage. It is not an always-on hosting service.

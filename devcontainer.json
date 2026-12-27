@@ -1,0 +1,8 @@
+{
+  "name": "JARVIS Java",
+  "image": "maven:3.9-eclipse-temurin-17",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "JARVIS Console", "onAutoForward": "openBrowser" }
+  }
+}
